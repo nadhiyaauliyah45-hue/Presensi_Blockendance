@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Blockendance — Daftar Kehadiran</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Daftar Kehadiran</h1>
+        <p>Status rantai: <strong class="{{ 'valid' if valid else 'invalid' }}">
+            {{ "VALID" if valid else "TIDAK VALID" }}
+        </strong></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                    <th>Mata Kuliah</th>
+                    <th>Status</th>
+                    <th>Hash Blok</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.index }}</td>
+                    <td>{{ r.data.nim }}</td>
+                    <td>{{ r.data.nama }}</td>
+                    <td>{{ r.data.mata_kuliah }}</td>
+                    <td>{{ r.data.status }}</td>
+                    <td class="hash">{{ r.hash[:16] }}...</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a class="back-link" href="{{ url_for('index') }}">&larr; Kembali ke Beranda</a>
+    </div>
+</body>
+</html>

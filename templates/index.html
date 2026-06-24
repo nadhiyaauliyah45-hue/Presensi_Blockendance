@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Blockendance — Beranda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Blockendance</h1>
+        <p class="subtitle">Sistem Pencatatan Kehadiran Mahasiswa Berbasis Blockchain</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>Total Record</h3>
+                <p class="big-number">{{ total_record }}</p>
+            </div>
+            <div class="card">
+                <h3>Status Rantai</h3>
+                <p class="big-number {{ 'valid' if valid else 'invalid' }}">
+                    {{ "VALID" if valid else "TIDAK VALID" }}
+                </p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="{{ url_for('add_student') }}">+ Tambah Kehadiran</a>
+            <a href="{{ url_for('view_attendance') }}">Lihat Daftar Kehadiran</a>
+        </nav>
+    </div>
+</body>
+</html>
